@@ -1,0 +1,14 @@
+.. Extra inline roles, pulled into every page through rst_prolog in conf.py.
+.. Use them like:  :large:`bigger text`  or  :red:`important note`
+.. Colours live in _static/css/color-roles.css.
+
+.. role:: large
+.. role:: larger
+.. role:: x-large
+.. role:: xx-large
+.. role:: small
+.. role:: smaller
+.. role:: x-small
+.. role:: xx-small
+.. role:: medium
+.. role:: x-large-bold

@@ -1,0 +1,508 @@
+/* ==========================================================================
+   Adeept docs — main stylesheet
+   Brand colours live in :root. Change these four values and the whole site
+   (nav bar, headings, links, buttons, table accent) follows.
+   ========================================================================== */
+
+:root {
+    --ad-primary: #0f7ac9;
+    --ad-primary-dark: #0a5c9a;
+    --ad-dark: #22303c;
+    --ad-light-bg: #f2f7fb;
+    --ad-border: #d6e0ea;
+}
+
+/* ---- the theme's version switch is unused: every product has its own site */
+.version-switch {
+    display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Page frame
+   -------------------------------------------------------------------------- */
+
+.wy-nav-content {
+    max-width: 1180px;
+}
+
+.wy-side-nav-search,
+.wy-side-nav-search input[type="text"] {
+    background-color: transparent;
+}
+
+.wy-side-nav-search {
+    background: var(--ad-dark);
+}
+
+.wy-side-nav-search > a img.logo {
+    /* sidebar logo: width-capped so a wide logo cannot dominate the panel */
+    max-width: 120px;
+    height: auto;
+    margin: 0.9em auto 0.6em;
+}
+
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+    color: #9fc4e3;
+}
+
+/* --------------------------------------------------------------------------
+   Headings
+   -------------------------------------------------------------------------- */
+
+.rst-content h1,
+.rst-content h2,
+.rst-content h3,
+.rst-content h4 {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ad-dark);
+    font-weight: 600;
+}
+
+/* document title: overline heading, sits on a brand bar */
+.rst-content h1 {
+    font-size: 1.9rem;
+    padding: 0 0 0.5em 0.7em;
+    border-left: 6px solid var(--ad-primary);
+    background: linear-gradient(90deg, var(--ad-light-bg), transparent 70%);
+    margin-bottom: 1.2em;
+}
+
+/* section titles */
+.rst-content h2 {
+    font-size: 1.45rem;
+    border-bottom: 2px solid var(--ad-border);
+    padding-bottom: 0.25em;
+    margin-top: 1.9em;
+}
+
+.rst-content h3 {
+    font-size: 1.18rem;
+    color: var(--ad-primary-dark);
+    margin-top: 1.6em;
+}
+
+.rst-content h4 {
+    font-size: 1.02rem;
+    color: var(--ad-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Links
+   -------------------------------------------------------------------------- */
+
+.rst-content a {
+    color: var(--ad-primary);
+}
+
+.rst-content a:hover {
+    color: var(--ad-primary-dark);
+}
+
+/* --------------------------------------------------------------------------
+   Tables
+   -------------------------------------------------------------------------- */
+
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+
+.rst-content table.docutils {
+    border: 1px solid var(--ad-border);
+}
+
+.rst-content table.docutils thead th {
+    background-color: var(--ad-primary);
+    color: #ffffff;
+    border-color: var(--ad-primary-dark);
+    font-weight: 600;
+}
+
+.rst-content table.docutils td {
+    border-color: var(--ad-border);
+    vertical-align: middle;
+}
+
+/* zebra stripes, opt in with :class: zebra */
+.zebra tbody tr:nth-child(odd) {
+    background-color: #ffffff;
+}
+
+.zebra tbody tr:nth-child(even) {
+    background-color: var(--ad-light-bg);
+}
+
+/* plain single-line table, opt in with :class: table-line */
+.table-line td {
+    border-left: none !important;
+    border-right: none !important;
+}
+
+.text-center td {
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Product card table  (:class: product-table)
+   -------------------------------------------------------------------------- */
+
+table.docutils.product-table {
+    border-collapse: collapse;
+    margin: 1em auto 1.6em;
+}
+
+table.docutils.product-table thead th {
+    background-color: var(--ad-dark);
+    border: none;
+    color: #ffffff;
+    font-size: 0.86rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.55em 0.7em;
+}
+
+table.docutils.product-table thead th p {
+    margin: 0;
+    text-align: center;
+}
+
+table.docutils.product-table td {
+    border-bottom: 1px solid var(--ad-border);
+    border-left: none;
+    border-right: none;
+    padding: 0.7em;
+    vertical-align: middle;
+}
+
+table.docutils.product-table tbody tr:hover {
+    background-color: var(--ad-light-bg);
+}
+
+/* product photo */
+table.docutils.product-table .centered img {
+    max-width: 150px;
+    height: auto;
+    border-radius: 6px;
+    border: 1px solid var(--ad-border);
+    padding: 3px;
+    background: #ffffff;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+table.docutils.product-table .centered img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 14px rgba(15, 122, 201, 0.25);
+    cursor: zoom-in;
+}
+
+/* product name */
+table.docutils.product-table td p strong {
+    color: var(--ad-dark);
+    font-size: 1.02rem;
+}
+
+/* SKU link — never break the number across two lines */
+table.docutils.product-table td a {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+table.docutils.product-table td:nth-child(2) {
+    white-space: nowrap;
+}
+
+/* product photos and placeholders sit in a table cell – no link styling */
+table.docutils.product-table td a img,
+table.docutils.product-table .product-image {
+    border: none !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Admonitions
+   -------------------------------------------------------------------------- */
+
+.rst-content div[class^="admonition"],
+.rst-content div.admonition {
+    border-radius: 4px;
+    border-left-width: 5px;
+}
+
+.rst-content .admonition .admonition-title {
+    font-weight: 600;
+}
+
+/* centred admonition, opt in with :class: admonition-center */
+.admonition-center.admonition p:not(.admonition-title) {
+    text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   Code blocks
+   -------------------------------------------------------------------------- */
+
+.rst-content div[class^="highlight"] {
+    border-radius: 4px;
+}
+
+.copy-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    border: 1px solid var(--ad-border);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #44505c;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+
+.copy-button:hover {
+    background: var(--ad-primary);
+    color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Function / macro reference blocks (used when a tutorial documents an API)
+   -------------------------------------------------------------------------- */
+
+dl.py.function,
+dl.c.function {
+    border-left: 4px solid var(--ad-border);
+    padding-left: 0.8em;
+    margin-bottom: 1.2em;
+}
+
+dl.py.function dt.sig,
+dl.c.function dt.sig {
+    background: var(--ad-light-bg);
+    border-radius: 3px;
+    padding: 0.35em 0.5em;
+}
+
+dl.py.function dd,
+dl.c.function dd {
+    margin-left: 0;
+    padding: 0.3em 0.5em;
+}
+
+dl.py.function:has(dd:empty) > dt.sig,
+dl.c.function:has(dd:empty) > dt.sig {
+    margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Images
+   -------------------------------------------------------------------------- */
+
+.image-border img {
+    border: 1px solid var(--ad-border);
+    border-radius: 4px;
+}
+
+/* full size overlay for product photos, created by custom.js */
+#ad-img-overlay {
+    position: fixed;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 18, 26, 0.82);
+    z-index: 9999;
+    cursor: zoom-out;
+}
+
+#ad-img-overlay.open {
+    display: flex;
+}
+
+#ad-img-overlay img {
+    max-width: 90vw;
+    max-height: 90vh;
+    border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    background: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   Floating round controls  (injected by custom.js)
+   -------------------------------------------------------------------------- */
+
+.rtd-controls {
+    position: fixed;
+    left: 12px;
+    bottom: 28px;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.control-btn {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ad-dark);
+    color: #ffffff;
+    font-size: 1rem;
+    text-decoration: none !important;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.control-btn:hover {
+    transform: scale(1.08);
+    background: var(--ad-primary);
+}
+
+.control-btn .tooltip {
+    position: absolute;
+    left: 52px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--ad-dark);
+    color: #ffffff;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+.control-btn:hover .tooltip {
+    opacity: 1;
+}
+
+@media (max-width: 768px) {
+    .rtd-controls {
+        flex-direction: row;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 14px;
+    }
+    .control-btn .tooltip {
+        display: none;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Announcement panel  (#doc-notice, injected by custom.js; Alt+K toggles)
+   -------------------------------------------------------------------------- */
+
+#doc-notice {
+    position: fixed;
+    top: 150px;
+    right: 24px;
+    z-index: 1002;
+}
+
+#doc-notice .doc-notice-toggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--ad-primary);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+#doc-notice .doc-notice-panel {
+    display: none;
+    width: 460px;
+    max-width: 88vw;
+    background: #ffffff;
+    border: 1px solid var(--ad-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+#doc-notice.open .doc-notice-panel {
+    display: block;
+}
+
+#doc-notice.open .doc-notice-toggle {
+    display: none;
+}
+
+#doc-notice .doc-notice-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--ad-dark);
+    color: #ffffff;
+    font-weight: 600;
+}
+
+#doc-notice .doc-notice-header img {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+}
+
+#doc-notice .doc-notice-body {
+    padding: 10px 14px 4px;
+}
+
+#doc-notice .doc-notice-close {
+    margin-left: auto;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+#doc-notice .doc-notice-hint {
+    padding: 6px 14px 12px;
+    color: #7a8896;
+}
+
+kbd {
+    background: #eef2f6;
+    border: 1px solid var(--ad-border);
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-size: 0.85em;
+    color: #33404c;
+}
+
+/* --------------------------------------------------------------------------
+   Download grid (QR + button pairs), opt in with :class: download-grid
+   -------------------------------------------------------------------------- */
+
+.download-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    margin: 1.2em 0;
+}
+
+.download-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    border: 1px solid var(--ad-border);
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.download-item img {
+    max-width: 132px;
+    height: auto;
+}

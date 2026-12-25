@@ -1,0 +1,44 @@
+/* ==========================================================================
+   Copy button — layout only. Colour, border and hover come from .copy-button
+   in custom.css so the button matches the rest of the site.
+   ========================================================================== */
+
+div[class*="highlight-"] {
+    position: relative;
+}
+
+div[class*="highlight-"] .copy-button {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    cursor: pointer;
+    opacity: 0.35;
+    transition: opacity 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+div[class*="highlight-"]:hover .copy-button,
+div[class*="highlight-"] .copy-button:focus-visible {
+    opacity: 1;
+}
+
+div[class*="highlight-"] .copy-button svg {
+    width: 14px;
+    height: 14px;
+    fill: currentColor;
+    display: block;
+    margin: 0 auto;
+}
+
+div[class*="highlight-"] .copy-button.copied {
+    color: #1f9d55;
+}
+
+/* touch screens have no hover, so keep the button visible there */
+@media (hover: none) {
+    div[class*="highlight-"] .copy-button {
+        opacity: 0.8;
+    }
+}

@@ -1,0 +1,108 @@
+.. _tutorial-mpu6050:
+
+################################################################
+10. MPU6050
+################################################################
+
+The MPU6050 gives the robot a sense of tilt: a three-axis accelerometer and a
+three-axis gyro on the I2C bus at address **0x68**, in a dedicated socket. From
+the accelerometer alone you get roll and pitch — enough for self-levelling and
+for detecting a fall.
+
+What you need
+=============
+
+* The Robot HAT V3 mounted on the Raspberry Pi
+* An MPU6050 module (GY-521 or equivalent)
+
+Wiring
+======
+
+The MPU6050 socket expects the module's own pin order; plug it in with the
+module's VCC towards the **3.3V** end.
+
+.. list-table::
+   :header-rows: 1
+   :class: zebra
+   :widths: 30 26 44
+
+   * - HAT V3 pin
+     - Module pin
+     - Note
+   * - 3.3V
+     - VCC
+     - The module is a 3.3 V part — do not feed it 5 V
+   * - GND
+     - GND
+     - Common ground
+   * - GPIO3 (SCL)
+     - SCL
+     - I2C clock
+   * - GPIO2 (SDA)
+     - SDA
+     - I2C data
+
+.. figure:: /_static/images/mpu6050/wiring.jpg
+   :alt: MPU6050 module seated in its socket on the HAT
+   :width: 62%
+   :align: center
+
+   The GY-521 seated in the MPU6050 socket. The module sits above the board —
+   check that none of its header pins touch the components underneath.
+
+Circuit
+=======
+
+.. figure:: /_static/images/mpu6050/schematic.png
+   :alt: MPU6050 I2C connection
+   :width: 40%
+   :align: center
+
+Interface location
+==================
+
+.. figure:: /_static/images/mpu6050/interface.jpg
+   :alt: MPU6050 socket highlighted on the board
+   :width: 72%
+   :align: center
+
+Run the example
+===============
+
+.. code-block:: bash
+
+   sudo raspi-config nonint do_i2c 0
+   cd ~/Adeept_Robot_HAT-V3/10_MPU6050
+   sudo python3 Mpu6050.py
+
+.. figure:: /_static/images/mpu6050/console.png
+   :alt: Console output of Mpu6050.py
+   :width: 92%
+   :align: center
+
+What you should see
+===================
+
+Roll and pitch in degrees are printed about three times a second. Tilt the
+board and the values follow; yaw stays at 0.
+
+How it works
+============
+
+``Mpu6050.py`` reads the three acceleration axes through the ``mpu6050``
+library over I2C. Roll and pitch come from the direction of gravity:
+
+.. math::
+
+   \text{roll} = \arctan\!\left(\frac{a_y}{a_z}\right), \qquad
+   \text{pitch} = \arctan\!\left(\frac{-a_x}{\sqrt{a_y^2 + a_z^2}}\right)
+
+Ten samples are averaged to take the edge off the sensor noise, and the result
+is converted to degrees. Yaw needs a magnetometer or gyro integration, so it is
+fixed at 0 here.
+
+.. note::
+
+   Mount the module flat and aligned with the robot's axes, otherwise roll and
+   pitch describe the module, not the robot. Re-level the robot on a flat
+   surface after mounting and check that both angles read close to 0.

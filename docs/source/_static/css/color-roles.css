@@ -1,0 +1,55 @@
+/*
+ * Text colour and text size utility classes.
+ *
+ * Kept separate so a page can do :red:`important` or :x-large:`Title`
+ * without a stylesheet change. Every class is !important so it also wins
+ * inside tables and admonitions.
+ */
+
+/* ---- colours ---- */
+.black   { color: #000000 !important; }
+.gray    { color: #808080 !important; }
+.grey    { color: #808080 !important; }
+.silver  { color: #c0c0c0 !important; }
+.white   { color: #ffffff !important; }
+.maroon  { color: #800000 !important; }
+.red     { color: #d0021b !important; }
+.magenta { color: #c000c0 !important; }
+.fuchsia { color: #c000c0 !important; }
+.pink    { color: #ff69b4 !important; }
+.orange  { color: #e8720c !important; }
+.yellow  { color: #d4ac0d !important; }
+.lime    { color: #4caf50 !important; }
+.green   { color: #1e8449 !important; }
+.olive   { color: #808000 !important; }
+.teal    { color: #008080 !important; }
+.cyan    { color: #00838f !important; }
+.aqua    { color: #00bcd4 !important; }
+.blue    { color: #1565c0 !important; }
+.navy    { color: #000080 !important; }
+.purple  { color: #6a1b9a !important; }
+
+/* ---- sizes ---- */
+.huge     { font-size: xx-large; }
+.big      { font-size: x-large; }
+.large    { font-size: large; }
+.larger   { font-size: larger; }
+.x-large  { font-size: x-large; }
+.xx-large { font-size: xx-large; }
+.medium   { font-size: medium; }
+.small    { font-size: small; }
+.smaller  { font-size: smaller; }
+.x-small  { font-size: x-small; }
+.xx-small { font-size: xx-small; }
+.tiny     { font-size: smaller; }
+
+/* ---- weight ---- */
+.font-bolder  { font-weight: bolder; }
+.font-lighter { font-weight: lighter; }
+.x-large-bold { font-size: x-large; font-weight: bold; }
+
+/* ---- backgrounds, handy for table cells ---- */
+.bg-blue   { background-color: #e3f0fb !important; }
+.bg-green  { background-color: #e6f4ea !important; }
+.bg-red    { background-color: #fdecea !important; }
+.bg-purple { background-color: #f3e8fb !important; }
