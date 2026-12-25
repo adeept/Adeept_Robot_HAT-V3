@@ -62,6 +62,11 @@ html_theme_options = {
 }
 
 html_show_sourcelink = False
+# Drops the theme's "Built with Sphinx … provided by Read the Docs" footer line.
+# The whole sentence sits inside one `if show_sphinx` block in
+# sphinx_rtd_theme/footer.html, so this is the only switch needed; the
+# copyright notice above it stays.
+html_show_sphinx = False
 html_title = 'Adeept Robot HAT V3 User Manual'
 
 html_static_path = ['_static']
