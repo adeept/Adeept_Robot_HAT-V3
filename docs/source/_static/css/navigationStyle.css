@@ -1,0 +1,239 @@
+/*
+ * Fixed top navigation bar.
+ *
+ * The bar is injected by custom.js into #navContent (see _templates/layout.html)
+ * and spans exactly the content column: its left offset and width are set at
+ * runtime from .wy-nav-content, so it lines up with the article at every width.
+ */
+
+:root {
+    --ad-nav-height: 2.8rem;
+    --ad-nav-top: #2f4356;
+    --ad-nav-bottom: #1e2c39;
+}
+
+/* Leave room for the fixed bar */
+div.wy-nav-content {
+    padding-top: calc(var(--ad-nav-height) + 1.4em);
+}
+
+.wy-nav-side {
+    padding-bottom: 0;
+}
+
+/* The floating control buttons (custom.js, .rtd-controls) sit in the
+ * bottom-left corner, on top of the sidebar: 4 × 40px + 3 gaps + 28px bottom
+ * offset ≈ 218px. On a long menu — every product tutorial has one — they cover
+ * the last entries, so the menu reserves that much room at the end and the
+ * last link can still scroll above the buttons. */
+.wy-menu-vertical {
+    padding-bottom: 240px;
+}
+
+.nav_fn {
+    position: fixed;
+    top: 0;
+    height: var(--ad-nav-height);
+    /* above #doc-notice (1002), or the announcement button covers the
+       language menu when it opens under it */
+    z-index: 1010;
+    box-sizing: border-box;
+    background: linear-gradient(to bottom, var(--ad-nav-top), var(--ad-nav-bottom));
+    border-bottom: 1px solid var(--ad-nav-bottom);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
+}
+
+.nav_fn ul {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.nav_fn li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1 1 0;
+    height: 100%;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav_fn .navDropDown {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+}
+
+.nav_fn a.dropBtn {
+    display: block;
+    padding: 0 0.6em;
+    line-height: var(--ad-nav-height);
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-weight: 500;
+    color: #e6edf3;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+/* underline that grows on hover */
+.nav_fn li::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background-color: var(--ad-primary);
+    transition: width 0.25s ease-in-out;
+}
+
+.nav_fn li:not(.nav-side-toggle):hover::after {
+    width: 100%;
+}
+
+.nav_fn li:not(.nav-side-toggle):hover a.dropBtn {
+    color: #ffffff;
+}
+
+/* small caret for items with a dropdown */
+.nav_fn .has-dropdown > a.dropBtn::after {
+    content: '\25BE';
+    font-size: 0.85em;
+    margin-left: 0.35em;
+}
+
+/* dropdown panel */
+.nav_fn .dropDownContent {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 100%;
+    white-space: nowrap;
+    background-color: #fdfdfd;
+    border-top: 2px solid var(--ad-primary);
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    padding: 4px 0;
+    z-index: 101;
+}
+
+.nav_fn li:hover .dropDownContent:not(:empty) {
+    display: block;
+}
+
+.nav_fn .dropDownContent a {
+    display: block;
+    padding: 8px 14px;
+    color: #333333;
+    text-decoration: none;
+    font-weight: 400;
+    text-align: center;
+}
+
+.nav_fn .dropDownContent a:hover {
+    background-color: #eef4fa;
+    color: var(--ad-primary);
+}
+
+.nav_fn > ul > li:not(:first-child):not(.nav-side-toggle) {
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* hamburger, only on narrow screens */
+.nav-side-btn {
+    height: 100%;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #e6edf3;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.nav_fn ul .nav-side-toggle {
+    flex: 0 0 45px;
+    display: none;
+}
+
+/* the theme's own top bar duplicates this one */
+nav.wy-nav-top {
+    display: none !important;
+}
+
+/* ---- sidebar: Tutorial section (one entry per SKU) ----------------------
+ * Rendered by custom.js into .wy-menu-vertical, above the About caption, so it
+ * inherits the theme's caption/link styling. Only the SKU needs emphasis.
+ */
+.wy-menu-vertical .ad-side-tutorial .ad-sku {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---- language switcher ---------------------------------------------------
+ * Last item in the bar, width driven by its label instead of an equal share.
+ * The menu itself reuses .dropDownContent, so it inherits the hover behaviour.
+ */
+.nav_fn ul .nav-lang {
+    flex: 0 0 auto;
+    padding: 0 0.15em;
+}
+
+.nav_fn .nav-lang a.dropBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0 0.55em;
+}
+
+.nav_fn .nav-lang .lang-name {
+    max-width: 8em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.nav_fn .nav-lang .dropDownContent a.current {
+    color: var(--ad-primary);
+    font-weight: 600;
+}
+
+.nav_fn .nav-lang .dropDownContent a.current::after {
+    content: ' \2713';
+}
+
+/* tap support: hover is not available on touch screens */
+.nav_fn .nav-lang.open .dropDownContent:not(:empty) {
+    display: block;
+}
+
+@media screen and (max-width: 767px) {
+    .nav_fn ul .nav-side-toggle {
+        display: flex;
+    }
+    .wy-grid-for-nav {
+        margin-top: var(--ad-nav-height);
+    }
+    .wy-side-nav-search {
+        margin-top: var(--ad-nav-height);
+    }
+    .nav_fn a.dropBtn {
+        font-size: 0.78rem;
+    }
+    /* icon only, so the bar keeps room for the menu items */
+    .nav_fn .nav-lang .lang-name {
+        display: none;
+    }
+    .nav_fn .nav-lang a.dropBtn {
+        padding: 0 0.45em;
+    }
+}

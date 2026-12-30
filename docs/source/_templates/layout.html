@@ -1,0 +1,14 @@
+{%- extends "!layout.html" %}
+
+{%- block extrabody %}
+<div class="extrabody-content">
+    <div id="navContent">
+        <div class="nav_fn">
+            {# Filled in by custom.js — keeps the menu in one place #}
+        </div>
+    </div>
+</div>
+{#- Language list, current locale and switcher target. custom.js reads this to
+    build the language menu and to localise the nav/footer strings. -#}
+<script id="ad-site-data" type="application/json">{{ site_data|tojson }}</script>
+{% endblock %}

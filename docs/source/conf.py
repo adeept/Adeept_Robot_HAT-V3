@@ -26,8 +26,59 @@ version = 'v3.5'
 
 DOCS_SITE_ROOT = 'https://docs.adeept.com/'
 DOCS_SITE_URL = DOCS_SITE_ROOT + 'en/latest/'
-# Other product tutorials, served from the same site: /projects/<sku>/en/latest/
-PROJECTS_URL = DOCS_SITE_ROOT + 'projects/%s/en/latest/'
+# Other product tutorials, served from the same site:
+# /projects/<sku>/<language>/latest/ — the language segment is Read the Docs'
+# *URL* code (zh-cn, not zh_CN), so every link is built through rtd_lang().
+PROJECTS_URL = DOCS_SITE_ROOT + 'projects/%s/%s/latest/'
+
+
+def rtd_lang(language):
+    """Sphinx locale name ('zh_CN') -> Read the Docs URL code ('zh-cn')."""
+    return (language or 'en').replace('_', '-').lower()
+
+
+def project_url(sku, language):
+    """Public URL of one product tutorial project, in one language."""
+    return PROJECTS_URL % (sku.lower(), rtd_lang(language))
+
+
+PROJECT_SLUG = 'adm133'
+
+# -- Site chrome -------------------------------------------------------------
+# Read the Docs builds each product tutorial as its own project, so nothing is
+# inherited from github.com/adeept/tutorial at build time: the top bar, the
+# sidebar SKU list and the footer have to exist here as well. These files are
+# copies of the parent site's and must stay byte-identical:
+#
+#   _templates/layout.html          # extrabody block + site_data <script>
+#   _templates/breadcrumbs.html     # "Need help?" slot
+#   _templates/footer.html          # copyright slot
+#   _static/css/navigationStyle.css
+#   _static/js/custom.js
+#
+# Keep TUTORIALS in the same order as the parent's conf.py and
+# products/by_sku.rst — this list is the "Tutorial" block in the sidebar.
+TUTORIALS = [
+    ('ADR015', 'Metal'),
+    ('ADR019', 'PiCar'),
+    ('ADM133', 'HAT'),
+    ('ADA010', 'Mega'),
+    ('ADA031', 'Arm'),
+]
+
+# Languages this project is actually translated into; the switcher only lists
+# these, so it never links to a build that does not exist. Add the code here
+# once docs/locales/<code>/ has a catalogue.
+LANGUAGES = [
+    ('en', 'English'),
+]
+
+# Fallback target of the language switcher, used on hosts where the language is
+# not a path segment (custom.js rewrites the segment first when it can).
+LANGUAGE_SWITCH_URL = os.environ.get(
+    'ADEEPT_LANGUAGE_SWITCH_URL',
+    DOCS_SITE_ROOT + 'projects/' + PROJECT_SLUG + '/{lang}/latest/{page}',
+)
 
 # -- General configuration ---------------------------------------------------
 
@@ -46,6 +97,7 @@ source_suffix = {
     '.rst': 'restructuredtext',
 }
 
+templates_path = ['_templates']
 exclude_patterns = ['_build']
 
 # -- Options for HTML output -------------------------------------------------
@@ -77,10 +129,13 @@ html_css_files = [
     'css/color-roles.css',
     'css/custom.css',
     'css/copy-button.css',
+    'css/navigationStyle.css',
 ]
 
+# custom.js builds the top bar, the sidebar SKU list, the language menu, the
+# footer and the copy buttons — it replaces copy-button.js on these pages.
 html_js_files = [
-    'js/copy-button.js',
+    'js/custom.js',
 ]
 
 html_baseurl = os.environ.get('READTHEDOCS_CANONICAL_URL', '/')
@@ -107,11 +162,54 @@ locale_dirs = ['../locales/']
 gettext_compact = False
 
 # -- Cross-project linking ---------------------------------------------------
-# :Adeept:`ADR015 <adr015>` renders as a link to PROJECTS_URL % "adr015".
+# :Adeept:`ADR015 <adr015>` renders as a link to /projects/adr015/<lang>/latest/.
+# The language is only known once `-D language=...` has been applied (Read the
+# Docs passes it for a translation project), so the URL pattern is rewritten on
+# config-inited instead of being fixed here.
 
-extlinks = {
-    'Adeept': (PROJECTS_URL, None),
-}
+extlinks = {}
+
+
+def set_extlinks(app, config):
+    config.extlinks['Adeept'] = (
+        DOCS_SITE_ROOT + 'projects/%s/' + rtd_lang(config.language) + '/latest/',
+        None,
+    )
+
+
+# -- Site data for the templates ---------------------------------------------
+# custom.js reads this out of the <script id="ad-site-data"> block that
+# _templates/layout.html writes into every page.
+
+
+def inject_site_data(app, pagename, templatename, context, doctree):
+    context['site_data'] = {
+        'lang': app.config.language or 'en',
+        'languages': [
+            {'code': code, 'name': name} for code, name in LANGUAGES
+        ],
+        'switch_url': LANGUAGE_SWITCH_URL,
+        'page': pagename + '.html',
+        'tutorials': [
+            {
+                'sku': sku,
+                'label': label,
+                'href': project_url(sku, app.config.language),
+            }
+            for sku, label in TUTORIALS
+        ],
+        # This project's own sidebar already has a "Tutorials" caption (the 15
+        # numbered chapters), so the SKU list is labelled "All Products" and
+        # goes last, after the Appendix block.
+        'tutorials_position': 'bottom',
+        'tutorials_caption_key': 'nav.allproducts',
+    }
+
+
+def setup(app):
+    app.connect('config-inited', set_extlinks)
+    app.connect('html-page-context', inject_site_data)
+
 
 intersphinx_mapping = {}
 intersphinx_disabled_reftypes = ['*']
